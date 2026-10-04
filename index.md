@@ -44,6 +44,16 @@ layout: default
 <div class="term-line"><span class="term-prompt">~$</span> <span class="term-cmd">ls ./projects/</span></div>
 <div class="term-output">
 <div class="term-project">
+<span class="term-key"><a href="https://www.tbank.ru/career/technologies/safeliner/" target="_blank" rel="noopener">safeliner</a></span>  <span class="term-dim">— TECH PM · AI-ассистент по информационной безопасности · Т-Банк</span>
+<div class="term-project-detail">
+  · LLM-триаж находок SAST: отсекает 80% ложных срабатываний<br>
+  · готовые патчи для исправления уязвимостей<br>
+  · понятные объяснения проблем для разработчиков<br>
+  · SAST agnostic: интеграция с VCS, CI/CD и IDE через SARIF<br>
+  · поиск и исправление уязвимостей до 5 раз быстрее
+</div>
+</div>
+<div class="term-project">
 <span class="term-key"><a href="https://clatch.app" target="_blank" rel="noopener">clatch.app</a></span>  <span class="term-dim">— CTO · мобильное wellness-приложение · 1.5 млн MAU</span>
 <div class="term-project-detail">
   · календарь цикла и прогнозирование овуляции<br>
