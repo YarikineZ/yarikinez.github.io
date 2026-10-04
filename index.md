@@ -44,22 +44,6 @@ layout: default
 <div class="term-line"><span class="term-prompt">~$</span> <span class="term-cmd">ls ./projects/</span></div>
 <div class="term-output">
 <div class="term-project">
-<span class="term-key"><a href="https://trend.nasonov.fun" target="_blank" rel="noopener">trend.nasonov.fun</a></span>  <span class="term-dim">— автор · медиакит для Instagram за 30 секунд</span>
-<div class="term-project-detail">
-  · верифицированные данные из официального API Meta<br>
-  · охваты, вовлечённость и демография аудитории<br>
-  · для блогеров и рекламодателей
-</div>
-</div>
-<div class="term-project">
-<span class="term-key"><a href="https://slot.nasonov.fun" target="_blank" rel="noopener">slot.nasonov.fun</a></span>  <span class="term-dim">— автор · Telegram-бот «Слоты» для выбора времени встречи</span>
-<div class="term-project-detail">
-  · каждый в чате отмечает, когда свободен<br>
-  · сводка показывает общее время для созвона<br>
-  · без опросов и долгой переписки
-</div>
-</div>
-<div class="term-project">
 <span class="term-key"><a href="https://clatch.app" target="_blank" rel="noopener">clatch.app</a></span>  <span class="term-dim">— CTO · мобильное wellness-приложение · 1.5 млн MAU</span>
 <div class="term-project-detail">
   · календарь цикла и прогнозирование овуляции<br>
@@ -93,6 +77,36 @@ layout: default
 <span class="term-key"><a href="https://fasttrack.sk.ru" target="_blank" rel="noopener">fasttrack.sk.ru</a></span>  <span class="term-dim">— ментор стартапов · Сколково</span>
 <div class="term-project-detail">
   · помог более 30 компаниям переупаковаться и получить статус резидента Сколково
+</div>
+</div>
+</div>
+</div>
+
+<div class="term-block">
+<div class="term-line"><span class="term-prompt">~$</span> <span class="term-cmd">ls ./pet-projects/</span></div>
+<div class="term-output">
+<div class="term-project">
+<span class="term-key"><a href="https://metro.nasonov.fun" target="_blank" rel="noopener">metro.nasonov.fun</a></span>  <span class="term-dim">— автор · 3D-карта метро Москвы, МЦК и МЦД</span>
+<div class="term-project-detail">
+  · станции и линии в объёме относительно рельефа города<br>
+  · координаты и справочные глубины станций<br>
+  · работает в браузере на телефоне и компьютере
+</div>
+</div>
+<div class="term-project">
+<span class="term-key"><a href="https://slot.nasonov.fun" target="_blank" rel="noopener">slot.nasonov.fun</a></span>  <span class="term-dim">— автор · Telegram-бот «Слоты» для выбора времени встречи</span>
+<div class="term-project-detail">
+  · каждый в чате отмечает, когда свободен<br>
+  · сводка показывает общее время для созвона<br>
+  · без опросов и долгой переписки
+</div>
+</div>
+<div class="term-project">
+<span class="term-key"><a href="https://trend.nasonov.fun" target="_blank" rel="noopener">trend.nasonov.fun</a></span>  <span class="term-dim">— автор · медиакит для Instagram за 30 секунд</span>
+<div class="term-project-detail">
+  · верифицированные данные из официального API Meta<br>
+  · охваты, вовлечённость и демография аудитории<br>
+  · для блогеров и рекламодателей
 </div>
 </div>
 </div>
