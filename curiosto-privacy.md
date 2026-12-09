@@ -1,4 +1,4 @@
-﻿---
+---
 layout: default
 title: Политика конфиденциальности — Куриосто
 permalink: /curiosto/privacy/

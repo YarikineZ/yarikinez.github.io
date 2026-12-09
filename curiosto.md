@@ -1,4 +1,4 @@
-﻿---
+---
 layout: default
 title: Куриосто — карточная игра для двоих
 permalink: /curiosto/

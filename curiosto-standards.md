@@ -1,4 +1,4 @@
-﻿---
+---
 layout: default
 title: Стандарты безопасности — Куриосто
 permalink: /curiosto/standards/

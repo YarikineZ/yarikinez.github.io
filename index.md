@@ -96,6 +96,13 @@ layout: default
 <div class="term-line"><span class="term-prompt">~$</span> <span class="term-cmd">ls ./pet-projects/</span></div>
 <div class="term-output">
 <div class="term-project">
+<span class="term-key"><a href="{{ '/repetum/' | relative_url }}">Repetum</a></span>  <span class="term-dim">— автор · дневник тренировок для Android и iOS</span>
+<div class="term-project-detail">
+  · упражнения, подходы, календарь и личные рекорды<br>
+  · работает без аккаунта и интернета; синхронизация — по желанию
+</div>
+</div>
+<div class="term-project">
 <span class="term-key"><a href="https://metro.nasonov.fun" target="_blank" rel="noopener">metro.nasonov.fun</a></span>  <span class="term-dim">— автор · 3D-карта метро Москвы, МЦК и МЦД</span>
 <div class="term-project-detail">
   · станции и линии в объёме относительно рельефа города<br>

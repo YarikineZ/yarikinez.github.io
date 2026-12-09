@@ -1,0 +1,23 @@
+---
+layout: default
+---
+<article class="app-page" lang="{{ page.lang | default: 'ru' }}">
+  <header class="app-page-header">
+    <p class="app-page-path" aria-hidden="true">~/repetum/</p>
+    <h1>{{ page.heading | escape }}</h1>
+    {% if page.subtitle %}<p class="app-page-subtitle">{{ page.subtitle | escape }}</p>{% endif %}
+    {% if page.updated %}<p class="app-page-date">Обновлено: {{ page.updated | escape }}</p>{% endif %}
+  </header>
+
+  <div class="app-page-content">
+    {{ content }}
+  </div>
+
+  <nav class="app-page-nav" aria-label="Страницы Repetum">
+    {% unless page.permalink == '/repetum/' %}<a href="{{ '/repetum/' | relative_url }}">О приложении</a>{% endunless %}
+    {% unless page.permalink == '/repetum/privacy/' %}<a href="{{ '/repetum/privacy/' | relative_url }}">Политика конфиденциальности</a>{% endunless %}
+    {% unless page.permalink == '/repetum/terms/' %}<a href="{{ '/repetum/terms/' | relative_url }}">Условия использования</a>{% endunless %}
+    {% unless page.permalink == '/repetum/delete-account/' %}<a href="{{ '/repetum/delete-account/' | relative_url }}">Удаление аккаунта и данных</a>{% endunless %}
+    <a href="mailto:{{ site.author.email }}">Поддержка</a>
+  </nav>
+</article>
