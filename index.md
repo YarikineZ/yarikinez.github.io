@@ -100,6 +100,7 @@ layout: default
 <div class="term-project-detail">
   · упражнения, подходы, календарь и личные рекорды<br>
   · работает без аккаунта и интернета; синхронизация — по желанию
+  {% include repetum-app-store-badge.html %}
 </div>
 </div>
 <div class="term-project">

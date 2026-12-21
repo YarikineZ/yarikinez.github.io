@@ -423,6 +423,16 @@ main {
   padding: 1rem 0;
 }
 
+.app-store-badge {
+  display: block;
+  width: fit-content;
+  margin-top: 10px;
+}
+
+.app-store-badge img {
+  display: block;
+}
+
 /* ===== App information and legal pages ===== */
 .app-page {
   font-size: 1.067rem;
@@ -486,7 +496,8 @@ main {
   padding-top: 1.5rem;
 }
 
-.app-page a:focus-visible {
+.app-page a:focus-visible,
+.app-store-badge:focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 4px;
 }
