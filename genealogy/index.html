@@ -1,0 +1,67 @@
+---
+layout: default
+title: "Генеалогическое дерево семьи Насоновых"
+description: "Семейная история, родственные связи и архивные источники."
+lang: ru
+permalink: /genealogy/
+---
+{% assign family = site.data.genealogy %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/family-chart@0.9.0/dist/styles/family-chart.css" integrity="sha384-tfla6StxLh8aWnGW/DKCjr/qaL6VNMSVqqiJr/I6MJuOAfFc5nl8F1l8gBy3NHzG" crossorigin="anonymous">
+<link rel="stylesheet" href="{{ '/assets/css/genealogy.css' | relative_url }}">
+<article class="genealogy">
+  <header class="gene-hero">
+    <p class="gene-path">~/family</p>
+    <h1>История нашей семьи</h1>
+    <p class="gene-intro">Генеалогическое дерево Насоновых — от Талицкого Чамлыка и Ростова-на-Дону до Ленинграда и Санкт-Петербурга. Собираю истории предков по семейным документам и архивам.</p>
+    <div class="gene-stats"><div><strong>4</strong><span>поколения</span></div><div><strong>{{ family.people.size }}</strong><span>членов семьи</span></div><div><strong>1915</strong><span>ранняя дата¹</span></div></div>
+    <p class="gene-note">¹ Год рождения Николая Павловича — 1915 или 1916; уточняется. Обновлено {{ family.updated }}.</p>
+    <nav class="gene-nav" aria-label="Разделы страницы"><a href="#tree">Дерево</a><a href="#people">Биографии</a><a href="#research">Исследование</a><a href="#sources">Источники</a></nav>
+  </header>
+  <section id="tree" class="gene-section">
+    <h2>Семейное дерево</h2>
+    <p class="gene-note">Выбери родственника, чтобы увидеть его ветвь. Линии между родителями обозначают общих детей, не обязательно брак.</p>
+    <div class="gene-chart-shell">
+      <div id="gene-controls" class="gene-controls" hidden>
+        <label for="gene-focus">Центр дерева</label>
+        <select id="gene-focus">{% for person in family.people %}<option value="{{ person.id }}">{{ person.name | escape }}</option>{% endfor %}</select>
+        <button id="gene-reset" type="button">К началу</button>
+      </div>
+      <div id="FamilyChart" class="f3 gene-chart" hidden aria-label="Интерактивное семейное дерево"></div>
+      <div id="gene-fallback" class="gene-fallback"><p>Родственные связи</p><ul>{% for person in family.people %}<li><a href="#person-{{ person.id }}">{{ person.name | escape }}</a>{% if person.parents.size > 0 %}<span> ← {% for pid in person.parents %}{% assign parent = family.people | where: 'id', pid | first %}{{ parent.name | escape }}{% unless forloop.last %}, {% endunless %}{% endfor %}</span>{% endif %}</li>{% endfor %}</ul></div>
+      <p id="gene-chart-help" class="gene-note gene-chart-help" hidden>Масштаб: прокрутка или жест двумя пальцами · перетаскивание: перемещение · карточка: открыть ветвь.</p>
+    </div>
+    <div id="gene-selected" class="gene-selected" hidden aria-live="polite"></div>
+  </section>
+  <section class="gene-section" id="people">
+    <div class="gene-section-heading"><h2>Люди и биографии</h2><label class="gene-search" id="gene-search-label" hidden><span>Поиск</span><input id="gene-search" type="search" placeholder="Имя или фамилия" autocomplete="off"></label></div>
+    <div class="gene-filters" id="gene-filters" hidden><button type="button" data-branch="all" aria-pressed="true">Все</button><button type="button" data-branch="paternal" aria-pressed="false">По отцу</button><button type="button" data-branch="maternal" aria-pressed="false">По матери</button></div>
+    <div class="gene-people">
+      {% for person in family.people %}
+      <details class="gene-person" id="person-{{ person.id }}" data-branch="{{ person.branch }}" data-name="{{ person.name | escape }}">
+        <summary><span class="gene-monogram {{ person.branch }}" aria-hidden="true">{{ person.name | slice: 0, 1 }}</span><span class="gene-person-title"><strong>{{ person.name | escape }}</strong><span>{{ person.role | escape }}{% if person.years != '' %} · {{ person.years | escape }}{% endif %}</span></span>{% if person.status == 'inferred' %}<span class="gene-tag">гипотеза</span>{% endif %}</summary>
+        <div class="gene-person-body">
+          {% for item in person.bio %}<p>{{ item | escape }}</p>{% endfor %}
+          {% if person.bio.size == 0 %}<p>Биография пока не восстановлена.</p>{% endif %}
+          {% if person.parents.size > 0 %}<p class="gene-note">Родители: {% for pid in person.parents %}{% assign parent = family.people | where: 'id', pid | first %}<a href="#person-{{ pid }}">{{ parent.name | escape }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}.</p>{% endif %}
+          <button type="button" class="gene-focus-person" data-person="{{ person.id }}" hidden>Показать ветвь ↑</button>
+        </div>
+      </details>
+      {% endfor %}
+    </div>
+    <p id="gene-empty" hidden>Ничего не найдено.</p>
+  </section>
+  <section class="gene-section" id="research">
+    <h2>Архивное исследование</h2>
+    <div class="gene-highlight"><span class="gene-label">Ожидаем ответ архива</span><h3>Метрическая книга Талицкого Чамлыка, 1915–1918</h3><p>Запрос о рождении Николая Павловича направлен в Государственный архив Липецкой области. Если запись сохранилась, она поможет установить его родителей и продолжить дерево.</p><a href="{{ family.sources[1].url | escape }}" target="_blank" rel="noopener noreferrer">Архивная опись · ф. 241, оп. 2, д. 175 ↗</a></div>
+    <h3>Гипотезы и возможные связи</h3>
+    <p class="gene-note">Эти сведения не считаются установленным родством и не добавлены в основное дерево.</p>
+    <div class="gene-evidence">{% for item in family.hypotheses %}<article><h4>{{ item.title | escape }}</h4><p>{{ item.text | escape }}</p>{% if item.url %}<a href="{{ item.url | escape }}" target="_blank" rel="noopener noreferrer">Открыть источник ↗</a>{% endif %}</article>{% endfor %}</div>
+    <h3>Следующие шаги</h3><ul class="gene-tasks">{% for item in family.next %}<li>{{ item | escape }}</li>{% endfor %}</ul>
+  </section>
+  <section class="gene-section" id="sources"><h2>Источники</h2><p class="gene-note">Семейные свидетельства и направления архивного поиска. Наличие архивного фонда не означает, что персональная запись уже найдена.</p><div class="gene-evidence">{% for source in family.sources %}<article><h4>{% if source.url %}<a href="{{ source.url | escape }}" target="_blank" rel="noopener noreferrer">{{ source.title | escape }} ↗</a>{% else %}{{ source.title | escape }}{% endif %}</h4><p>{{ source.text | escape }}</p></article>{% endfor %}</div></section>
+  <footer class="gene-footer"><p>Публичная версия семейного архива: точные даты рождения живых родственников, номера личных документов и частные адреса не публикуются. Если у вас есть сведения о семье, <a href="mailto:{{ site.author.email }}">напишите мне</a>.</p><a href="{{ '/' | relative_url }}">← На главную</a></footer>
+</article>
+<script type="application/json" id="gene-data">{{ family.people | jsonify }}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/family-chart@0.9.0/dist/family-chart.min.js" integrity="sha384-NM8dDml1dIv0ER64ifVPPKyets2Cl2cM8nScTMGb4CwgjGziYwIrOT4W7AI6zc83" crossorigin="anonymous"></script>
+<script defer src="{{ '/assets/js/genealogy.js' | relative_url }}"></script>
